@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雲端計算與大數據整合平台 | 411185039 李信緯</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+            background: #f3f4f6;
+            color: #1f2937;
+            line-height: 1.6;
+            padding: 20px 14px 48px;
+        }
+        .container { max-width: 960px; margin: 0 auto; }
+        header {
+            background: #1e3a8a;
+            color: #ffffff;
+            padding: 20px 24px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        header h1 { font-size: 1.35rem; font-weight: 700; }
+        header p { font-size: 0.88rem; color: #dbeafe; margin-top: 2px; }
+        .badge {
+            font-size: 0.8rem;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .badge-cloud { background: #10b981; color: #ffffff; }
+        .badge-local { background: #f59e0b; color: #1f2937; }
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #374151;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: all 0.15s;
+        }
+        nav a:hover { background: #eff6ff; border-color: #93c5fd; }
+        nav a.active {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+        .card h2 { font-size: 1.15rem; margin-bottom: 12px; color: #111827; }
+        .result-box {
+            background: #eff6ff;
+            border: 2px solid #3b82f6;
+            color: #1e3a8a;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .result-box .food { font-size: 2rem; font-weight: 800; margin-top: 4px; }
+        .msg {
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.92rem;
+        }
+        .msg-success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+        .msg-error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+        .btn {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 8px;
+            font-size: 0.96rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .btn:hover { background: #1d4ed8; }
+        .btn-pick {
+            width: 100%;
+            font-size: 1.08rem;
+            padding: 14px;
+            margin-bottom: 18px;
+            background: #0f766e;
+        }
+        .btn-pick:hover { background: #115e59; }
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        input[type="text"], input[type="number"], select, input[type="file"] {
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: #ffffff;
+        }
+        input[type="text"] { flex: 1; min-width: 180px; }
+        .pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .pill {
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.92rem;
+        }
+        th, td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+        th { background: #f9fafb; font-weight: 600; color: #374151; }
+        .chart-img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            margin-top: 12px;
+            background: #ffffff;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin: 14px 0;
+        }
+        .metric-box {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 14px;
+        }
+        .metric-box h3 { font-size: 0.95rem; color: #374151; margin-bottom: 6px; }
+        .metric-val { font-size: 1.25rem; font-weight: 700; color: #111827; }
+        .hint { font-size: 0.85rem; color: #6b7280; margin-top: 6px; }
+        .loading-text { display: none; margin-left: 10px; color: #2563eb; font-weight: 600; font-size: 0.9rem; }
+        footer { text-align: center; font-size: 0.82rem; color: #6b7280; margin-top: 24px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <h1>雲端計算與大數據整合平台</h1>
+            <p>411185039 資工四 李信緯｜Flask × Docker × PySpark × Supabase</p>
+        </div>
+        {% if cloud_connected %}
+            <span class="badge badge-cloud">已連線 Supabase 雲端資料庫（紀錄：{{ total_logs }} 筆）</span>
+        {% else %}
+            <span class="badge badge-local">本機暫存模式（紀錄：{{ total_logs }} 筆）</span>
+        {% endif %}
+    </header>
+
+    <nav>
+        <a href="/" class="{{ 'active' if active_tab == 'eat' else '' }}">1. 今日吃什麼（HW1 Flask）</a>
+        <a href="/stats" class="{{ 'active' if active_tab == 'stats' else '' }}">2. 熱門排行（HW3 PySpark WordCount）</a>
+        <a href="/ml" class="{{ 'active' if active_tab == 'ml' else '' }}">3. 消費預測（HW4 PySpark MLlib）</a>
+    </nav>
+
+    {% if active_tab == 'eat' %}
+    <div class="card">
+        <h2>What to Eat Today?（雲端持久化版）</h2>
+
+        {% if message %}
+            <div class="msg {{ 'msg-success' if message_type == 'success' else 'msg-error' }}">{{ message }}</div>
+        {% endif %}
+
+        {% if selected_food %}
+            <div class="result-box">
+                <div>今天推薦你吃：</div>
+                <div class="food">{{ selected_food }}</div>
+            </div>
+        {% endif %}
+
+        <form method="POST" action="/">
+            <input type="hidden" name="action" value="pick">
+            <button type="submit" class="btn btn-pick">幫我決定餐點！（結果將即時寫入雲端）</button>
+        </form>
+
+        <h3 style="font-size: 1rem; margin-bottom: 8px;">目前雲端候選清單（共 {{ restaurants|length }} 項）</h3>
+        <div class="pill-list">
+            {% for item in restaurants %}
+                <span class="pill">{{ item }}</span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>新增自訂餐點</h2>
+        <form method="POST" action="/" class="form-row">
+            <input type="hidden" name="action" value="add">
+            <input type="text" name="food_name" placeholder="例如：炒飯、義大利麵、鹽酥雞" required>
+            <button type="submit" class="btn">新增至清單</button>
+        </form>
+        <p class="hint">新增與抽籤的每次操作都會同步紀錄至雲端，可立刻切換到「2. 熱門排行」使用 PySpark WordCount 分析。</p>
+    </div>
+    {% endif %}
+
+    {% if active_tab == 'stats' %}
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h2>PySpark RDD WordCount：餐點熱門排行</h2>
+            <a href="/stats" class="btn" style="text-decoration:none; padding:8px 16px; font-size:0.88rem;">重新執行 Spark 統計</a>
+        </div>
+        <p class="hint">資料來源：即時讀取雲端 <code>meal_logs</code> 資料表（最多近 1,000 筆），交由容器內 PySpark 執行 <code>map().reduceByKey()</code> 統計。</p>
+
+        {% if error %}
+            <div class="msg msg-error" style="margin-top:12px;">{{ error }}</div>
+        {% elif not word_counts %}
+            <div class="msg msg-error" style="margin-top:12px;">目前還沒有任何抽籤或新增紀錄，請先回到「1. 今日吃什麼」點幾次抽籤！</div>
+        {% else %}
+            {% if stats_chart %}
+                <img class="chart-img" src="data:image/png;base64,{{ stats_chart }}" alt="WordCount 長條圖">
+            {% endif %}
+
+            <table style="margin-top:18px;">
+                <thead>
+                    <tr>
+                        <th>名次</th>
+                        <th>餐點名稱</th>
+                        <th>出現次數</th>
+                        <th>佔比</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for name, count, pct in word_counts %}
+                    <tr>
+                        <td>#{{ loop.index }}</td>
+                        <td><strong>{{ name }}</strong></td>
+                        <td>{{ count }}</td>
+                        <td>{{ pct }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+
+    {% if recent_logs %}
+    <div class="card">
+        <h2>最近 15 筆雲端操作紀錄</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>餐點</th>
+                    <th>動作</th>
+                    <th>時間 (UTC)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in recent_logs %}
+                <tr>
+                    <td>{{ log.food_name }}</td>
+                    <td>{{ '隨機抽籤' if log.action_type == 'pick' else '新增項目' }}</td>
+                    <td>{{ log.created_at[:19].replace('T', ' ') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+    {% endif %}
+
+    {% if active_tab == 'ml' %}
+    <div class="card">
+        <h2>PySpark MLlib：多元線性迴歸 vs 決策樹迴歸</h2>
+        <p class="hint">
+            使用 <code>VectorAssembler</code>、<code>LinearRegression</code> 與 <code>DecisionTreeRegressor</code>（seed=42）現場重跑訓練並繪製實際值／預測值散佈圖。
+            目前資料來源：<strong>{{ csv_name }}</strong>
+        </p>
+
+        <form method="POST" action="/ml" enctype="multipart/form-data" style="margin-top:14px;" onsubmit="document.getElementById('ml-loading').style.display='inline';">
+            <div class="form-row" style="margin-bottom:12px;">
+                <label>
+                    決策樹 maxDepth：
+                    <input type="number" name="max_depth" value="{{ max_depth }}" min="1" max="20" style="width:76px;">
+                </label>
+                <label>
+                    訓練集比例：
+                    <select name="train_ratio">
+                        <option value="0.7" {{ 'selected' if train_ratio == 0.7 else '' }}>70% / 30%（同 AWS HW3）</option>
+                        <option value="0.8" {{ 'selected' if train_ratio == 0.8 else '' }}>80% / 20%</option>
+                        <option value="0.6" {{ 'selected' if train_ratio == 0.6 else '' }}>60% / 40%</option>
+                    </select>
+                </label>
+            </div>
+            <div class="form-row">
+                <label>上傳其他 CSV（選填）：
+                    <input type="file" name="dataset" accept=".csv">
+                </label>
+                <button type="submit" class="btn">開始訓練與繪圖</button>
+                <span id="ml-loading" class="loading-text">PySpark 訓練中，首次啟動約需 15～30 秒...</span>
+            </div>
+        </form>
+
+        {% if ml_error %}
+            <div class="msg msg-error" style="margin-top:14px;">{{ ml_error }}</div>
+        {% endif %}
+
+        {% if not ml_result and not has_default_csv and not ml_error %}
+            <div class="msg msg-error" style="margin-top:14px;">目前尚未內建 <code>Ecommerce_Customers.csv</code>，請直接上方選擇 CSV 檔案上傳並點擊訓練。</div>
+        {% endif %}
+
+        {% if ml_result %}
+            <div class="grid-2">
+                <div class="metric-box">
+                    <h3>多元線性迴歸 (MLR)</h3>
+                    <div class="metric-val">R² = {{ ml_result.lr_r2 }} / RMSE = {{ ml_result.lr_rmse }}</div>
+                    <div class="hint">連續線性擬合，藍色點緊貼紅色基準線</div>
+                </div>
+                <div class="metric-box">
+                    <h3>決策樹迴歸 (DT, depth={{ max_depth }})</h3>
+                    <div class="metric-val">R² = {{ ml_result.dt_r2 }} / RMSE = {{ ml_result.dt_rmse }}</div>
+                    <div class="hint">葉節點平均輸出，可觀察垂直條狀分佈</div>
+                </div>
+            </div>
+            <p class="hint">
+                總有效筆數：{{ ml_result.total_rows }}（訓練集 {{ ml_result.train_count }} / 測試集 {{ ml_result.test_count }}）｜
+                特徵欄位：{{ ml_result.feature_cols|join('、') }}｜
+                預測目標：{{ ml_result.label_col }}
+            </p>
+            <img class="chart-img" src="data:image/png;base64,{{ ml_result.chart }}" alt="ML 實際值與預測值散佈圖">
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <footer>
+        Cloud Computing and Big Data Programming｜Hugging Face Spaces Docker 容器 × Supabase PostgreSQL
+    </footer>
+</div>
+</body>
+</html>
